@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9V3EP5FGPM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-9V3EP5FGPM');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vol.23: ようやく、MSXで。 — V9968の4MB VRAMに作品を住まわせ、『待たせない』物語を | しるふぁ工房</title>
+    <meta name="description" content="開発中の新型VDP「V9968」の4MB VRAM版に対応。作品の背景・立ち絵をまるごとVRAMに常駐させ、場面の切り替えから待ち時間を消す——ようやくMSXで『待たせない』物語を。VN Studio 0.93.8-beta の開発記録 Vol.23。">
+    <meta property="og:title" content="Vol.23: ようやく、MSXで。 | しるふぁ工房">
+    <meta property="og:type" content="article">
+    <meta property="og:description" content="V9968の4MB VRAMに作品の絵をまるごと住まわせ、場面の切り替えから待ち時間を消す。実機のカートリッジと同じ仕様へ寄せ、ようやくMSXで『待たせない』物語を。開発記録 Vol.23。">
+    <meta property="og:url" content="https://fuujii256.github.io/sylfa-studio/devlog/vol23-v9968-4mb-vram-resident.html">
+    <link rel="canonical" href="https://fuujii256.github.io/sylfa-studio/devlog/vol23-v9968-4mb-vram-resident.html">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../assets/images/nav_icon.png" type="image/png">
+    <link rel="stylesheet" href="article.css">
+    <style>
+        /* 長い記事本文はIntersectionObserver(threshold:0.1)が発火しないため、
+           Vol.13〜Vol.22と同じくJS非依存のCSSアニメーションでフェードインさせる */
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .article__header {
+            animation: fadeSlideIn 0.6s ease both;
+        }
+        .article__body {
+            animation: fadeSlideIn 0.6s ease 0.15s both;
+        }
+        .article-nav {
+            animation: fadeSlideIn 0.6s ease 0.25s both;
+        }
+
+        .article__figure img { height: auto; }
+        .article__figure video {
+            width: 100%;
+            display: block;
+            background: #000;
+            border-radius: var(--radius-md);
+        }
+        @media (max-width: 600px) {
+            .article-nav { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav" role="navigation" aria-label="メインナビゲーション">
+        <div class="nav__inner">
+            <a href="../index.html" class="nav__logo">
+                <img src="../assets/images/nav_icon.png" alt="" class="nav__logo-img" aria-hidden="true">
+                <span>しるふぁ工房</span>
+            </a>
+            <ul class="nav__menu" role="list">
+                <li><a href="../index.html" class="nav__link">Home</a></li>
+                <li><a href="../works.html" class="nav__link">Works</a></li>
+                <li><a href="../tools.html" class="nav__link">Tools</a></li>
+                <li><a href="../devlog.html" class="nav__link">Devlog</a></li>
+                <li><a href="../story.html" class="nav__link">Story</a></li>
+                <li><a href="../about.html" class="nav__link">About</a></li>
+                <li><a href="../links.html" class="nav__link">Links</a></li>
+                <li><a href="../contact.html" class="nav__link">Contact</a></li>
+            </ul>
+            <button class="nav__hamburger" aria-label="メニューを開く" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section section--sm">
+            <article class="article">
+
+                <!-- 記事ヘッダー -->
+                <header class="article__header">
+                    <span class="article__vol">VOL.23 — V9968 4MB VRAM RESIDENT</span>
+                    <h1 class="article__title">ようやく、MSXで。<br>——V9968の4MB VRAMに作品をまるごと住まわせ、『待たせない』物語を</h1>
+                    <time class="article__date" datetime="2026-11-28">2026.11.28</time>
+                </header>
+
+                <!-- 記事本文 -->
+                <div class="article__body">
+
+<h2 id="introduction">はじめに</h2>
+
+<p>前回の<a href="vol22-v9968-sprite-and-webgl.html">Vol.22</a>で、開発中の新型VDP「V9968」を使い、立ち絵をスプライトで組み上げる技の話を書いた。テクニックは確かに有効であったが、どうしても解決できない課題も複数あり、まだ理想的とは言えないものだった。</p>
+
+<p>今回は、「その夢が実現へ、一歩近づいた」という話をしたい。</p>
+
+<p>V9968には、<strong>4MB</strong>という、当時のMSXの事情からみて夢のような広いVRAM（画面用のメモリ）を積んだバージョンが最新版となった。今回、実機のカートリッジとして作られているその版を、VN Studioの動作環境に加えた。そして、その4MBの広さを使って、私がずっとやりたかったのに、どうしてもできなかったことが——ようやく、満足する形でMSXでできるようになった。</p>
+
+<p><strong>作品の絵を、まるごとVRAMに住まわせて、場面の切り替えから「待ち時間」を消す。</strong>今回は、その報告である。</p>
+
+<h2 id="align-to-hardware">第1章：夢の機械を、実機の仕様へ寄せる</h2>
+
+<p><a href="vol22-v9968-sprite-and-webgl.html">Vol.22</a>までのV9968対応は、開発用のエミュレータ（openMSXのフォーク）を基準にしていた。ただ、同じV9968でも、実機のカートリッジとして進められている版とは、内部の細かな作法——VDPを動かすための設定の決まりごと——に新旧の違いがあった。夢のまま終わらせず、実機の上で動かすことを見据えるなら、基準を実機の側の仕様へ合わせ直す必要があった。</p>
+
+<p>そこで今回、エディタのプレビューが使うエミュレータを、実機の4MB VRAM版V9968に対応した<strong>blueMSX+</strong>へ切り替えた。実機のカートリッジと同じ現行の仕様に沿った環境で、作ったものを確かめられるようにするためだ。</p>
+
+<p>切り替えは、すんなりとはいかなかった。これまでのVN Studioは古い作法を前提に書かれていたので、新しい環境に持っていくと、最初は画面が<strong>真っ黒</strong>になった。VDPに「こう映してくれ」と伝える言葉が、少しだけ食い違っていたのだ。その食い違いを一つずつ直し、現行の仕様でも、これまでの環境でも、どちらでも動くように整えた。</p>
+
+<p>こうして、VN StudioのV9968対応は、実機のカートリッジと同じ仕様に合わせたα版として、配布版にも載せられるところまで来た（公開版 0.93.7-beta でランタイムの配布を始め、0.93.8-beta で配布版エディタからも V9968 を選べるようにしている）。</p>
+
+<h2 id="4mb">第2章：4MBという、桁違いの広さ</h2>
+
+<p>さて、ここからが本題だ。</p>
+
+<p>MSXの画面用メモリ（VRAM）は、最大で数百KB程度（といってもZ80マシンとしては広大ではあったが）である。これまでVN Studioが動いてきたV9990版で512KB、従来のV9968版では256KBと限られていて、私はそのなかに背景や立ち絵をやりくりして収めていた。そのため、場面が変わるたびに、必要な絵を<strong>その都度ROM（作品データ）から読み出して</strong>、画面へ描き直すことになる。この「ROMから読み出してVRAMへ描く」処理が、MSXはとても遅く、そこが積年の悩みどころだった。</p>
+
+<p>ところが、最新のV9968では、桁が違うVRAMを搭載した。<strong>4MB</strong>——これまでVN Studioが使っていたV9968の環境（256KB）とくらべて、<strong>16倍</strong>の広さだ。イメージとしては、これまで256KBの小さな引き出しが一つだったところに、同じ256KBの引き出しが<strong>16個</strong>並んでいる。</p>
+
+<p>これだけの広さがあるなら、発想を変えられる。場面が変わるたびに倉庫（ROM）へ取りに行くのではなく、<strong>作品で使う絵を、最初にぜんぶVRAMという手元の棚へ並べておけばいい</strong>。一度並べてしまえば、あとはもう、倉庫まで取りに行かなくて済む。</p>
+
+<h2 id="resident">第3章：作品を、まるごとVRAMに住まわせる</h2>
+
+<p>この考えを、VN Studioに実装した。名前のとおり「あらかじめすべての画像をVRAMに置く」——作品の絵を、VRAMに住まわせてしまう仕組みだ。</p>
+
+<p>やることは、一つだけ。スクリプトのどこかに、こう書く。</p>
+
+<pre><code>bg  loading          // 「Now Loading...」などの読み込み中の背景
+fm  play  wait_bgm   // 転送のあいだも鳴り続ける
+config MSX char_sprite on   // ← ここで、全背景・全立ち絵をVRAMへ一括で運ぶ
+// これより先は本編。bg も show も、ほとんど一瞬で切り替わる</code></pre>
+
+<p><code>config MSX char_sprite on</code> と書いた場所で、作品で使う<strong>背景・立ち絵・選択肢の画像・メニューの画像</strong>を、まとめてVRAMの棚へ運び込むことができる。運び終わるまで、スクリプトは次へ進まないが、少し時間のかかるこの一回を、どんな「読み込み中」の画面にするかは、作者が自由に決められるようにした。文字を描いた一枚絵でもいいし、その手前にひとこと台詞を置いてもいい。ランタイムは転送のあいだ画面に何も描かないので、作り手がそこに置いた絵は、そのまま残る。しかも、運搬の裏で<strong>BGMは鳴り続ける</strong>。黙って固まる「読み込み中」ではなく、音楽の流れる間（ま）として見せられる。</p>
+
+<p>ちなみに、この新しい処理を置くための場所を作るのにも、ひと苦労あった。V9968版のプログラムは、収まる領域がもう<strong>残り十数バイト</strong>まで詰まっていて、新しい処理を足す隙間がなかった（<a href="vol19-msx-runtime.html">Vol.19</a>でも、先頭バンク（区画）の容量とせめぎ合った話を書いた）。そこで、処理を置くための新しいバンクを構成し、そちらへ逃がした。限られた器で、追加機能をどうやって実装するか。その技が、この時代のハードウェアの使いこなしの肝となるのだ。</p>
+
+<h2 id="no-wait">第4章：待ち時間が、消えた</h2>
+
+<p>では、まるごと住まわせると、何が変わるのか。ここは、<a href="vol22-v9968-sprite-and-webgl.html">Vol.22</a>との違いを、少していねいに書きたい。</p>
+
+<p>Vol.22では、立ち絵を<strong>スプライトで組む</strong>ことで、描いている途中が見えてしまう問題——立ち絵が上から順にじわじわ現れ、描き終わるまでに秒単位かかる——を解いた。画面の外で組み立ててから一度に出すので、ちらつきなく、フェードもかかる。「立ち絵が<strong>どう現れるか</strong>」を、改善・解決して見せた。</p>
+
+<p>だが、従来の仕様では、まだ課題が残っていた。ひとつは<strong>容量</strong>。スプライト用に使えるメモリはごくわずか（数十KB）で、立ち絵をぜんぶは置いておけない。入りきらない分は優先順位をつけて入れ替え、それでもあふれる立ち絵は、従来どおりの「じわじわ描く」方式に戻すしかなかった。もうひとつは、<strong>立ち絵以外</strong>。背景やメニュー、選択肢の画像は、相変わらず場面ごとにROMから読み出していて、そこには待ち時間が残っていた。</p>
+
+<p>今回のあらたなVRAM4MB実装は、この二つをまとめて解決してくれた。立ち絵は——体験版なら30種類すべてが——スプライトのままVRAMに居続けられる。入れ替えも、描き直しへの転落も、もう要らない。そして背景もメニューも選択肢の画像も、倉庫（ROM）ではなく手元の棚（VRAM）から出てくる。切り替えは、VDPに「棚のあれを表に」と一言伝える『VDPコマンドの実行』だけだ。倉庫へ取りに行く往復が、まるごと要らなくなる。</p>
+
+<p>実際に測ってみた（blueMSX+／turboRでの計測）。背景を一枚切り替えるのに、ROMから読み出していたときは約<strong>0.8秒</strong>かかっていた。それが、棚から出すようにしたら約<strong>0.05秒</strong>。<strong>およそ17倍</strong>速い。メニューを開いたときの背景も、以前は表示に約1.8秒かかっていたのが、ほぼ一瞬になった。体験版「キョウカちゃんの新婚さんいらっしゃい！」でためすと、背景も立ち絵も選択肢の画像もメニューも、使うものがすべてVRAMに収まり、16個ある棚のうち、使ったのはたったの4個だった。もっとも最初に運び込むのには、数秒ほどかかるが（turboRで約460KBで約5秒）、タイトル画面の前に一括で読み込めば、ゲーム進行には全く影響がなくてすむ。</p>
+
+<p>これらの数値が意味するのは、この革新が、「表現の底上げにつながる」ということだ。Vol.22で「立ち絵が<strong>どう現れるか</strong>」を整えたことに、今回「作品まるごとを、<strong>待たずに切り替えられる</strong>」ことが加わった。<strong>待ち時間が消えると、物語に没入したまま、場面がなめらかに移っていく。</strong>立ち絵がすっと切り替わり、背景が間をあけずに変わる。現代のビジュアルノベルでは当たり前のその手触りを、40年前のMSXという機械の上で、ようやく自分の作品でも出せるようになった。MSXで私がやりたかったのは、ずっと、これだったのだと思う。</p>
+
+<h2 id="whats-next">第5章：まだ、これからのこと</h2>
+
+<p>よいことばかりを書いたので、まだ届いていないところも、正直に記しておきたい。</p>
+
+<p>V9968はいま現在も開発が進められている新型VDPで、VN Studioの対応もまだ進行中だ。ここまでの確認は、実機のカートリッジと同じ仕様に合わせた<strong>エミュレータ（blueMSX+ v3.2.0-alpha）の上</strong>で行ったもので、実機そのものでの表示確認はこれからだ。実機や、別の版のエミュレータでは、表示が崩れることもありうる。また、MSX turboR実機の入手も現在はとても困難である。このような課題も、これから一つずつ解決し、進めていきたい。</p>
+
+<h2 id="closing">おわりに：夢の機械が、少しずつ現実になる</h2>
+
+<p><a href="vol7-dream-machine.html">Vol.7</a>で、私は幻のVDP（V9990）に架空のボディを与えて「夢のマシン」XZ80を構想し、その先に、いつかFPGAで実機にする未来を置いた。<a href="vol22-v9968-sprite-and-webgl.html">Vol.22</a>では、開発中の新型VDP・V9968の上で、立ち絵をスプライトで組む技を確かめた。そして今回、その環境を実機のカートリッジと同じ仕様へ寄せ、4MBという広さを使って、ずっとやりたかった「待たせない物語」を、MSXで形にできた。</p>
+
+<p>かつて思い描いた夢のマシンに、このMSX＋V9968という形は、とても近いところにある。机の上の夢だったものが、実在する機械の作法へと、一歩ずつ近づいているのを感じる。</p>
+
+<p>なお、この一歩は、おふたりの開発者の仕事に支えられている。実機の4MB VRAM版 V9968 カートリッジを手がける <strong>HRa! 氏</strong>、そして、そのV9968 に対応したエミュレータ <strong>blueMSX+</strong> を手がける <strong>Hesoten 氏</strong>だ。とくに HRa! 氏の後押しのおかげで、この版の公開を前に進めることができた。おふたりに、心から感謝したい。</p>
+
+<p>ようやく、MSXで。この手応えを胸に、奥へも、広くへも、これからも少しずつ進めていきたい。貴方もぜひ、「かつての夢のマシン」で、「自分の物語を動かす」ことを始めてほしい。</p>
+
+                </div>
+
+                <!-- 記事ナビゲーション -->
+                <nav class="article-nav" aria-label="記事ナビゲーション">
+                    <a href="vol22-v9968-sprite-and-webgl.html">&larr; Vol.22: 夢のVDPの奥へ、世界のブラウザへ。</a>
+                    <a href="../devlog.html">Devlog一覧へ</a>
+                </nav>
+
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <img src="../assets/images/nav_icon.png" alt="" class="nav__logo-img" aria-hidden="true">
+                        しるふぁ工房
+                    </div>
+                    <p class="footer__tagline">想いを記録にかえて、未来を紡ぐ。</p>
+                </div>
+                <nav aria-label="フッターナビゲーション1">
+                    <p class="footer__nav-title">Pages</p>
+                    <ul class="footer__nav-list" role="list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../works.html">Works</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="../devlog.html">Devlog</a></li>
+                        <li><a href="../story.html">Story</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../links.html">Links</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="フッターナビゲーション2">
+                    <p class="footer__nav-title">Info</p>
+                    <ul class="footer__nav-list" role="list">
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 しるふぁ工房 / sylfa Studio. All rights reserved.</p>
+                <div class="footer__links">
+                    <a href="../contact.html">Contact</a>
+                    <a href="../privacy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
