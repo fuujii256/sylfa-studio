@@ -148,6 +148,14 @@ config MSX char_sprite on   // ← ここで、全背景・全立ち絵をVRAM�
 
 <p>実際に測ってみた（blueMSX+／turboRでの計測）。背景を一枚切り替えるのに、ROMから読み出していたときは約<strong>0.8秒</strong>かかっていた。それが、棚から出すようにしたら約<strong>0.05秒</strong>。<strong>およそ17倍</strong>速い。メニューを開いたときの背景も、以前は表示に約1.8秒かかっていたのが、ほぼ一瞬になった。体験版「キョウカちゃんの新婚さんいらっしゃい！」でためすと、背景も立ち絵も選択肢の画像もメニューも、使うものがすべてVRAMに収まり、16個ある棚のうち、使ったのはたったの4個だった。もっとも最初に運び込むのには、数秒ほどかかるが（turboRで約460KBで約5秒）、タイトル画面の前に一括で読み込めば、ゲーム進行には全く影響がなくてすむ。</p>
 
+<figure class="article__figure" id="demo-cache-compare">
+    <video controls playsinline preload="none" poster="../assets/images/dev23_v9968_4mb_cache_compare_poster.jpg" aria-label="MSX turboR＋V9968（4MB VRAM）を blueMSX+ 上で実行し、VRAMキャッシュなし（左）とあり（右）を並べて場面の切り替え速度を比べたデモ">
+        <source src="../assets/video/dev23_v9968_4mb_cache_compare.mp4" type="video/mp4">
+        お使いのブラウザでは動画を再生できません。<a href="../assets/video/dev23_v9968_4mb_cache_compare.mp4">動画を開く</a>ことができます。
+    </video>
+    <figcaption>左が「VRAMキャッシュなし」、右が「あり」。同じ場面を並べて動かすと、なし（左）は絵を描き直すあいだ一瞬黒くなるのに対し、あり（右）はほぼ待たずに切り替わる。MSX turboR＋V9968（4MB VRAM）を blueMSX+ 上で実行した画面。音が出ます。</figcaption>
+</figure>
+
 <p>これらの数値が意味するのは、この革新が、「表現の底上げにつながる」ということだ。Vol.22で「立ち絵が<strong>どう現れるか</strong>」を整えたことに、今回「作品まるごとを、<strong>待たずに切り替えられる</strong>」ことが加わった。<strong>待ち時間が消えると、物語に没入したまま、場面がなめらかに移っていく。</strong>立ち絵がすっと切り替わり、背景が間をあけずに変わる。現代のビジュアルノベルでは当たり前のその手触りを、40年前のMSXという機械の上で、ようやく自分の作品でも出せるようになった。MSXで私がやりたかったのは、ずっと、これだったのだと思う。</p>
 
 <h2 id="whats-next">第5章：まだ、これからのこと</h2>
