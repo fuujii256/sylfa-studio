@@ -14,7 +14,7 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tools — しるふぁ工房</title>
-    <meta name="description" content="しるふぁ工房が開発するクリエイター向けツール。ビジュアルノベルエンジン「VN Studio」ベータ版を無償配布中。Windowsに加え、ブラウザ(WebGL)・MSX(V9990/V9968)・PSP・X68000でも同じスクリプトが動きます。">
+    <meta name="description" content="しるふぁ工房が開発するクリエイター向けツール。ビジュアルノベルエンジン「VN Studio」ベータ版を無償配布中。Windowsに加え、ブラウザ(WebGL)・MSX(V9990/V9968)・PSP・X68000・XZ80でも同じスクリプトが動きます。">
     <meta property="og:title" content="Tools — しるふぁ工房">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="css/style.css">
@@ -252,7 +252,7 @@
                             <span class="tag">Next-Gen Visual Novel Engine</span>
                             <span class="tag tag--blue">Unity6 + WPF</span>
                             <span class="tag tag--green">Beta Release</span>
-                            <span class="tag">Windows / ブラウザ / MSX / PSP / X68000</span>
+                            <span class="tag">Windows / ブラウザ / MSX / PSP / X68000 / XZ80</span>
                         </div>
                         <h2 class="card__title" style="font-size:1.8rem;">VN Studio</h2>
                         <p class="card__desc" style="font-size:1rem; margin-top:0.5rem; line-height:1.8;">
@@ -271,23 +271,30 @@
                                 BOOTH にて無償配布中（¥0）。エディタ・Windows(Unity) ランタイム・サンプルプロジェクト・オフライン版ドキュメントを同梱。Windows 10 / 11（64ビット）対応。作った作品は、商用・非商用を問わず配布・販売できます（クレジット表記は任意）。
                             </p>
                             <p class="download-box__roadmap">
+                                2026.12.02 更新（v0.93.9-beta）：<strong>XZ80 ランタイム（α 版）を公開しました。</strong>XZ80 は、Z80 CPU と V9990 風の映像・FM 音源を持つ、VN Studio のために作った架空のレトロ PC です（開発の経過は
+                                <a href="devlog/vol11-xz80-progress.html"
+                                    style="color:#48bb78; text-decoration:underline;">Devlog Vol.11</a>・<a href="devlog/vol14-xz80-rebuild.html"
+                                    style="color:#48bb78; text-decoration:underline;">Vol.14</a>）。エミュレータごとダウンロードされるので、ほかに用意するものはありません。「パブリックフォルダを開く」で、そのまま配れる一式（起動用の play.bat 付き）ができ、フォルダごと渡せば Windows でそのまま遊んでもらえます。
+                                <a href="https://fuujii256.github.io/VNStudio/getting-started/runtimes/#xz80" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">XZ80 の使い方</a>・<a href="https://github.com/fuujii256/VNStudio/releases/tag/core-v0.93.9-beta" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">リリース情報</a>
+                            </p>
+                            <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
                                 2026.11.27 更新（v0.93.8-beta）：MSX の新しい映像方式 V9968（α 版）を、配布版エディタから選べるようになりました。V9968 は MSX 向けに開発が進められている新型 VDP で、立ち絵まわりの表現を広げます（開発の経過は
                                 <a href="devlog/vol22-v9968-sprite-and-webgl.html"
-                                    style="color:#48bb78; text-decoration:underline;">Devlog Vol.22</a>）。あわせて、ブラウザ（WebGL）版も起動時に読み込みの進み具合を表示するなど、細かな改善を重ねています。
-                                <a href="https://github.com/fuujii256/VNStudio/releases/tag/v0.93.8-beta" target="_blank" rel="noopener noreferrer"
-                                    style="color:#48bb78; text-decoration:underline;">リリース情報・変更履歴</a>
+                                    style="color:#48bb78; text-decoration:underline;">Devlog Vol.22</a>）。
                             </p>
                             <figure style="margin:1.25rem 0 0; text-align:center;">
                                 <img src="assets/images/dev22_webgl_publish_menu.png" alt="エディタの WebGL 公開パネル。公開先（GitHub Pages / itch.io / unityroom）の選択と、GitHub へのワンクリック公開ボタン" loading="lazy" decoding="async" style="width:300px; max-width:100%; border-radius:8px; border:1px solid rgba(0,0,0,0.12);">
                                 <figcaption style="font-size:0.75rem; color:#666; margin-top:0.5rem; line-height:1.6;">エディタから公開先を選び、GitHub Pages はワンクリックで公開（ブラウザ公開／WebGL）</figcaption>
                             </figure>
                             <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
-                                v0.92.0-beta 以降をお使いの方は、エディタの「コンポーネント」から更新できます。MSX（V9968 を含む）・X68000 を使う場合は、各ランタイムと共通ツールもあわせて更新してください（まだ導入していないランタイムは、エディタで初めて選んだときに自動でダウンロードされます）。
+                                BOOTH の基本セットは v0.93.8-beta です。v0.92.0-beta 以降をお使いの方は、エディタの「コンポーネント」から最新版（v0.93.9-beta）に更新できます。XZ80 を使うには、エディタを v0.93.9-beta 以降に更新してください。MSX（V9968 を含む）・X68000 を使う場合は、各ランタイムと共通ツールもあわせて更新してください（まだ導入していないランタイムは、エディタで初めて選んだときに自動でダウンロードされます）。
                                 <a href="https://fuujii256.github.io/VNStudio/getting-started/install/" target="_blank" rel="noopener noreferrer"
                                     style="color:#48bb78; text-decoration:underline;">インストール・更新の手順</a>
                             </p>
                             <p class="download-box__roadmap">
-                                🎮 Windows(Unity) に加え、ブラウザ（WebGL）・MSX(V9990／V9968)・PSP・X68000 でも同じスクリプトが動きます（ブラウザとレトロ実機向けのランタイムは α 版で、一部の機能は未実装。V9968 は開発中の新型 VDP、XZ80 は準備中です）。作品として完成・配布する場合は、Windows(Unity) ランタイムを推奨します。
+                                🎮 Windows(Unity) に加え、ブラウザ（WebGL）・MSX(V9990／V9968)・PSP・X68000・XZ80 でも同じスクリプトが動きます（ブラウザとレトロ実機向けのランタイムは α 版で、一部の機能は未実装。V9968 は開発中の新型 VDP です）。作品として完成・配布する場合は、Windows(Unity) ランタイムを推奨します。
                             </p>
                             <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
                                 🌐 インストール不要で試せる、ブラウザ版のチュートリアル体験版は
@@ -364,7 +371,7 @@
                                     <span class="feature-item__icon">🎮</span>
                                     <div>
                                         <p class="feature-item__title">マルチランタイム</p>
-                                        <p class="feature-item__desc">同じスクリプトが Windows(Unity) のほか、ブラウザ（WebGL）・MSX(V9990／V9968)・PSP・X68000 でも動作（ブラウザ・レトロ実機向けは α 版）。
+                                        <p class="feature-item__desc">同じスクリプトが Windows(Unity) のほか、ブラウザ（WebGL）・MSX(V9990／V9968)・PSP・X68000・XZ80 でも動作（ブラウザ・レトロ実機向けは α 版）。
                                         </p>
                                     </div>
                                 </div>
@@ -380,7 +387,7 @@
                     </div>
                     <div class="card__footer">
                         <div>
-                            <p style="font-size:0.75rem; color:var(--color-text-dim);">v0.93.8-beta — 2026.11.27</p>
+                            <p style="font-size:0.75rem; color:var(--color-text-dim);">v0.93.9-beta — 2026.12.02（基本セットは v0.93.8-beta）</p>
                         </div>
                         <a href="https://studio-sylfa.booth.pm/items/9138623" target="_blank" rel="noopener noreferrer" class="btn btn--sm">💾 Download</a>
                     </div>
