@@ -265,17 +265,24 @@
                         <!-- ダウンロード -->
                         <div class="download-box fade-in fade-in-delay-1" style="margin-top: 2rem;">
                             <div class="download-box__actions">
-                                <a href="https://studio-sylfa.booth.pm/items/9138623" target="_blank" rel="noopener noreferrer" class="btn" style="font-size:1.1rem; padding:0.75rem 2rem;">💾 Download — v0.93.8-beta（BOOTH）</a>
-                                <a href="https://github.com/fuujii256/VNStudio/releases/tag/v0.94.0-beta" target="_blank" rel="noopener noreferrer" class="btn" style="font-size:1.1rem; padding:0.75rem 2rem;">💾 最新版 — v0.94.0-beta（GitHub）</a>
+                                <a href="https://studio-sylfa.booth.pm/items/9138623" target="_blank" rel="noopener noreferrer" class="btn" style="font-size:1.1rem; padding:0.75rem 2rem;">💾 Download — v0.94.0-beta（BOOTH）</a>
                             </div>
                             <p class="download-box__desc" style="margin-top:1rem; margin-bottom:0;">
-                                BOOTH と GitHub にて無償配布中（¥0）。エディタ・Windows(Unity) ランタイム・サンプルプロジェクト・オフライン版ドキュメントを同梱。Windows 10 / 11（64ビット）対応。作った作品は、商用・非商用を問わず配布・販売できます（クレジット表記は任意）。
+                                BOOTH にて無償配布中（¥0）。エディタ・Windows(Unity) ランタイム・サンプルプロジェクト・オフライン版ドキュメントを同梱。Windows 10 / 11（64ビット）対応。作った作品は、商用・非商用を問わず配布・販売できます（クレジット表記は任意）。
                             </p>
                             <p class="download-box__roadmap">
-                                2026.12.19 更新（v0.94.0-beta）：<strong>立ち絵・背景・BGM などをまとめた「素材集（Plug-in）」を、エディタで管理できるようになりました。</strong>素材集の ZIP を登録し、作品ごとに使う素材を選べます。自分で用意した画像や音声への差し替えもできます（素材集はエディタには付属していません。動作を検証しているのは Windows 版です）。「→」を含む選択肢が Windows 版とブラウザ版で表示されないことがある不具合の修正と、MSX（V9968）で使えるコマンドの追加も入っています。
-                                <a href="https://fuujii256.github.io/VNStudio/getting-started/plugins/" target="_blank" rel="noopener noreferrer"
-                                    style="color:#48bb78; text-decoration:underline;">素材集の使い方</a>・<a href="https://github.com/fuujii256/VNStudio/blob/main/CHANGELOG/core.md" target="_blank" rel="noopener noreferrer"
-                                    style="color:#48bb78; text-decoration:underline;">変更履歴</a>
+                                2026.12.19 更新（v0.94.0-beta）：<strong>「ちゃっぴー⭐︎Connect」に対応しました。チャッピー（ChatGPT デスクトップ版）に話しかけるだけで、ノベルゲームを作れます。</strong>「雨の日の喫茶店で、常連さんが来る話にして」のように伝えると、チャッピーが選択肢や分岐も含めた台本を書き、その場でプレビュー再生までしてくれます。行き止まりになる選択肢やエラーの確認も、ドアの音や決定音といった効果音づくりも、会話の中で頼めます。台本の書き方を覚えていなくても始められます。
+                                <a href="https://fuujii256.github.io/piko_MSX_1/" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">試遊サンプル『ぴこ喫茶へようこそ』（ブラウザ）</a>
+                            </p>
+                            <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
+                                <strong>ちゃっぴー⭐︎Connect の始め方：</strong>① VN Studio のエディタを一度起動しておきます。② <a href="https://studio-sylfa.booth.pm/items/9138623" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">BOOTH のダウンロードページ</a>から <code>vnstudio-mcp-v0.8.1-win.zip</code> も入手して展開し、<code>setup-windows.bat</code> を実行したあと、Windows を再起動します。③ ChatGPT デスクトップ版で新しいチャットを開いて、話しかけます。※ ChatGPT デスクトップ版（連携機能を使える有料プラン）と Node.js 22 以上が必要です。
+                            </p>
+                            <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
+                                このほか、<a href="https://fuujii256.github.io/VNStudio/getting-started/plugins/" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">素材集（Plug-in）</a>の管理にも対応し、「→」を含む選択肢の不具合修正と MSX（V9968）のコマンド追加も行いました（<a href="https://github.com/fuujii256/VNStudio/blob/main/CHANGELOG/core.md" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">変更履歴</a>）。
                             </p>
                             <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
                                 2026.12.02 更新（v0.93.9-beta）：<strong>XZ80 ランタイム（α 版）を公開しました。</strong>XZ80 は、Z80 CPU と V9990 風の映像・FM 音源を持つ、VN Studio のために作った架空のレトロ PC です（開発の経過は
@@ -296,7 +303,7 @@
                                 <figcaption style="font-size:0.75rem; color:#666; margin-top:0.5rem; line-height:1.6;">エディタから公開先を選び、GitHub Pages はワンクリックで公開（ブラウザ公開／WebGL）</figcaption>
                             </figure>
                             <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
-                                BOOTH の基本セットは v0.93.8-beta、GitHub の基本セットは v0.94.0-beta です。v0.92.0-beta 以降をお使いの方は、エディタの「コンポーネント」から最新版（v0.94.0-beta）に更新できます。XZ80 を使うには、エディタを v0.93.9-beta 以降に更新してください。MSX を使う場合は、エディタ・MSX ランタイム・共通ツールをすべて v0.94.0-beta にそろえてください（エディタだけを更新すると、V9968 のビルドに失敗します）。X68000 を使う場合も、ランタイムと共通ツールをあわせて更新してください（まだ導入していないランタイムは、エディタで初めて選んだときに自動でダウンロードされます）。
+                                BOOTH の基本セットは最新版（v0.94.0-beta）です。すでに v0.92.0-beta 以降をお使いの方は、エディタの「コンポーネント」から最新版（v0.94.0-beta）に更新できます。XZ80 を使うには、エディタを v0.93.9-beta 以降に更新してください。MSX を使う場合は、エディタ・MSX ランタイム・共通ツールをすべて v0.94.0-beta にそろえてください（エディタだけを更新すると、V9968 のビルドに失敗します）。X68000 を使う場合も、ランタイムと共通ツールをあわせて更新してください（まだ導入していないランタイムは、エディタで初めて選んだときに自動でダウンロードされます）。
                                 <a href="https://fuujii256.github.io/VNStudio/getting-started/install/" target="_blank" rel="noopener noreferrer"
                                     style="color:#48bb78; text-decoration:underline;">インストール・更新の手順</a>
                             </p>
@@ -394,7 +401,7 @@
                     </div>
                     <div class="card__footer">
                         <div>
-                            <p style="font-size:0.75rem; color:var(--color-text-dim);">v0.94.0-beta — 2026.12.19（BOOTH の基本セットは v0.93.8-beta）</p>
+                            <p style="font-size:0.75rem; color:var(--color-text-dim);">v0.94.0-beta — 2026.12.19</p>
                         </div>
                         <a href="https://studio-sylfa.booth.pm/items/9138623" target="_blank" rel="noopener noreferrer" class="btn btn--sm">💾 Download</a>
                     </div>
