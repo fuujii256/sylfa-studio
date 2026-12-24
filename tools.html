@@ -271,6 +271,22 @@
                                 BOOTH にて無償配布中（¥0）。エディタ・Windows(Unity) ランタイム・サンプルプロジェクト・オフライン版ドキュメントを同梱。Windows 10 / 11（64ビット）対応。作った作品は、商用・非商用を問わず配布・販売できます（クレジット表記は任意）。
                             </p>
                             <p class="download-box__roadmap">
+                                2026.12.24 更新（v0.95.0-beta）：<strong>立ち絵に、しぐさや感情をつけられるようになりました。</strong>うれしくて弾む、うなずく、左右に体を揺らす。そんな動きを台本に 1 行書くだけで付けられ、台詞を表示しながら動かせます。話している人物以外を暗くして目立たせたり、立ち絵に感情マークを添えたりもできます。Windows(Unity) とブラウザ（WebGL）で使えます（感情マークの画像は、透過 PNG をご用意ください）。
+                                <a href="https://fuujii256.github.io/VNStudio/reference/commands/character/#char-motion" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">演出コマンドの使い方</a>
+                            </p>
+                            <figure style="margin:1rem 0 1.25rem; text-align:center;">
+                                <video controls muted autoplay loop playsinline preload="metadata" width="1280" height="900" poster="assets/images/vns095_char_effects_poster.jpg" aria-label="VN Studio の立ち絵演出のデモ。しるふぁとピコの立ち絵が、台詞に合わせて弾む、うなずく、左右に揺れる。話している人物以外が暗くなり、感情マークが付く様子"
+                                    style="display:block; width:100%; max-width:640px; height:auto; margin:0 auto; border-radius:8px; border:1px solid rgba(0,0,0,0.12);">
+                                    <source src="assets/video/vns095_char_effects.mp4" type="video/mp4">
+                                </video>
+                                <figcaption style="font-size:0.75rem; color:#666; margin-top:0.5rem; line-height:1.6;">実際の再生画面（ブラウザ版・約 21 秒・音声なし）。下の段は、そのとき台本に書いたコマンドです</figcaption>
+                            </figure>
+                            <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
+                                新しい演出を使うには、エディタとランタイムの両方を v0.95.0-beta に更新し、配布用ファイルを作り直してください。このほか、途中の行からプレビューしたときに立ち絵が移動前の位置に出る不具合を直し、作品の Resources フォルダが見つからないときに選び直せるようにしました（<a href="https://github.com/fuujii256/VNStudio/blob/main/CHANGELOG/core.md" target="_blank" rel="noopener noreferrer"
+                                    style="color:#48bb78; text-decoration:underline;">変更履歴</a>）。
+                            </p>
+                            <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
                                 2026.12.19 更新（v0.94.0-beta）：<strong>チャッピー（ChatGPT デスクトップ版）に話しかけるだけでノベルゲームを作れる「ちゃっぴー⭐︎Connect」は準備中です。</strong>公開後は、「雨の日の喫茶店で、常連さんが来る話にして」のように伝えると、チャッピーが選択肢や分岐も含めた台本を書き、その場でプレビュー再生までしてくれます。行き止まりになる選択肢やエラーの確認も、ドアの音や決定音といった効果音づくりも、会話の中で頼めます。台本の書き方を覚えていなくても始められます。
                                 <a href="https://fuujii256.github.io/piko_MSX_1/" target="_blank" rel="noopener noreferrer"
                                     style="color:#48bb78; text-decoration:underline;">試遊サンプル『ぴこ喫茶へようこそ』（ブラウザ）</a>
@@ -302,7 +318,7 @@
                                 <figcaption style="font-size:0.75rem; color:#666; margin-top:0.5rem; line-height:1.6;">エディタから公開先を選び、GitHub Pages はワンクリックで公開（ブラウザ公開／WebGL）</figcaption>
                             </figure>
                             <p class="download-box__roadmap" style="border-top:none; margin-top:0.5rem; padding-top:0;">
-                                BOOTH の基本セットは最新版（v0.94.0-beta）です。すでに v0.92.0-beta 以降をお使いの方は、エディタの「コンポーネント」から最新版（v0.94.0-beta）に更新できます。XZ80 を使うには、エディタを v0.93.9-beta 以降に更新してください。MSX を使う場合は、エディタ・MSX ランタイム・共通ツールをすべて v0.94.0-beta にそろえてください（エディタだけを更新すると、V9968 のビルドに失敗します）。X68000 を使う場合も、ランタイムと共通ツールをあわせて更新してください（まだ導入していないランタイムは、エディタで初めて選んだときに自動でダウンロードされます）。
+                                BOOTH の基本セットは v0.94.0-beta です。v0.92.0-beta 以降をお使いの方は、エディタの「コンポーネント」から最新版（v0.95.0-beta）に更新できます。XZ80 を使うには、エディタを v0.93.9-beta 以降に更新してください。MSX を使う場合は、エディタに加えて、MSX ランタイムと共通ツールも v0.94.0-beta に更新してください（エディタだけを更新すると、V9968 のビルドに失敗します）。X68000 を使う場合も、ランタイムと共通ツールをあわせて更新してください（まだ導入していないランタイムは、エディタで初めて選んだときに自動でダウンロードされます）。
                                 <a href="https://fuujii256.github.io/VNStudio/getting-started/install/" target="_blank" rel="noopener noreferrer"
                                     style="color:#48bb78; text-decoration:underline;">インストール・更新の手順</a>
                             </p>
