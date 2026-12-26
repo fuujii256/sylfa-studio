@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9V3EP5FGPM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-9V3EP5FGPM');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vol.24: 話しかけるだけで、物語ができる。——「ちゃっぴー⭐︎Connect」で、チャッピー（ChatGPT）と言葉を交わしながら、ビジュアルノベルをつくる、こと。 | しるふぁ工房</title>
+    <meta name="description" content="チャッピー（ChatGPT）に話しかけるだけで、選択肢や分岐のあるビジュアルノベルがつくれる「ちゃっぴー⭐︎Connect」を公開。なぜ作ったのかという思いと、MCP で VN Studio につなぐ裏側のしくみを紹介する。VN Studio の開発記録 Vol.24。">
+    <meta property="og:title" content="Vol.24: 話しかけるだけで、物語ができる。 | しるふぁ工房">
+    <meta property="og:type" content="article">
+    <meta property="og:description" content="チャッピー（ChatGPT）に話しかけるだけで、選択肢や分岐のあるビジュアルノベルがつくれる「ちゃっぴー⭐︎Connect」。創作の入り口を広げたいという思いと、MCP でつなぐ裏側のしくみ。開発記録 Vol.24。">
+    <meta property="og:url" content="https://fuujii256.github.io/sylfa-studio/devlog/vol24-chappy-connect.html">
+    <link rel="canonical" href="https://fuujii256.github.io/sylfa-studio/devlog/vol24-chappy-connect.html">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../assets/images/nav_icon.png" type="image/png">
+    <link rel="stylesheet" href="article.css">
+    <style>
+        /* 長い記事本文はIntersectionObserver(threshold:0.1)が発火しないため、
+           JS非依存のCSSアニメーションでフェードインさせる */
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .article__header {
+            animation: fadeSlideIn 0.6s ease both;
+        }
+        .article__body {
+            animation: fadeSlideIn 0.6s ease 0.15s both;
+        }
+        .article-nav {
+            animation: fadeSlideIn 0.6s ease 0.25s both;
+        }
+        .article__figure img { height: auto; }
+        @media (max-width: 600px) {
+            .article-nav { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav" role="navigation" aria-label="メインナビゲーション">
+        <div class="nav__inner">
+            <a href="../index.html" class="nav__logo">
+                <img src="../assets/images/nav_icon.png" alt="" class="nav__logo-img" aria-hidden="true">
+                <span>しるふぁ工房</span>
+            </a>
+            <ul class="nav__menu" role="list">
+                <li><a href="../index.html" class="nav__link">Home</a></li>
+                <li><a href="../works.html" class="nav__link">Works</a></li>
+                <li><a href="../tools.html" class="nav__link">Tools</a></li>
+                <li><a href="../devlog.html" class="nav__link">Devlog</a></li>
+                <li><a href="../story.html" class="nav__link">Story</a></li>
+                <li><a href="../about.html" class="nav__link">About</a></li>
+                <li><a href="../links.html" class="nav__link">Links</a></li>
+                <li><a href="../contact.html" class="nav__link">Contact</a></li>
+            </ul>
+            <button class="nav__hamburger" aria-label="メニューを開く" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section section--sm">
+            <article class="article">
+
+                <!-- 記事ヘッダー -->
+                <header class="article__header">
+                    <span class="article__vol">VOL.24 — CHAPPY CONNECT</span>
+                    <h1 class="article__title">話しかけるだけで、物語ができる。<br>——「ちゃっぴー⭐︎Connect」で、チャッピー（ChatGPT）と言葉を交わしながら、ビジュアルノベルをつくる、こと。</h1>
+                    <time class="article__date" datetime="2026-12-26">2026.12.26</time>
+                </header>
+
+                <!-- 記事本文 -->
+                <div class="article__body">
+
+<h2 id="introduction">はじめに</h2>
+
+<p>今回のVN Studio の更新で、新しい道具への入り口を設けることにした。その名を <strong>「ちゃっぴー⭐︎Connect」</strong> という。</p>
+
+<figure class="article__figure" id="keyvisual">
+    <img src="../assets/images/dev24_chappy_connect_keyvisual.jpg" alt="ちゃっぴー⭐︎Connect のキービジュアル。制服姿のキャラクターと「この絵を、教室の背景にして」「チャイムの音を作って」という吹き出し、そしてロゴとキャッチコピー「ChatGPT と話して、絵も音も、そのまま作品へ。」">
+    <figcaption>ちゃっぴー⭐︎Connect のキービジュアル。「ChatGPT と話して、絵も音も、そのまま作品へ。」</figcaption>
+</figure>
+
+<p>ひとことで言うと、<strong>チャッピー——ChatGPT に話しかけるだけで、ビジュアルノベルがつくれる</strong>、という仕組みだ。「雨の日の喫茶店で、常連さんが来る話にして」。そんなふうに伝えると、チャッピーが登場人物のやりとりや、選択肢、物語の分岐までを含んだ台本を書き、そのまま画面で試しに動かして見せてくれる。台本の書き方を覚えていなくても、言葉だけで始められる。</p>
+
+<p>この回では、まずその公開のお知らせと、なぜこれを作ったのかという<strong>思い</strong>、そして裏側で何が起きているのかという<strong>技術の話</strong>を、順番にしていきたい。試しに遊べるサンプル『ぴこ喫茶へようこそ』も、ブラウザで公開している。</p>
+
+<h2 id="why">第1章：なぜ作ったか——創作の入り口を、もっと広く</h2>
+
+<p>VN Studio は、「まるで iPad でイラストを描くように、思いついた物語をそのまま形にできる道具」をめざして作ってきた（<a href="vol0-philosophy.html">Vol.0</a>・<a href="vol6-transparent-tool.html">Vol.6</a>）。思いつきから表現までの流れを、できるだけ止めない。それが根っこにある願いだ。</p>
+
+<p>それでも、正直に認めなければならない壁があった。<strong>「台本の書き方を覚える」</strong>という最初の一歩だ。VN Studio の台本は、ふつうのツールに比べればずっとやさしいけれど、それでも <code>choice</code> や <code>jump</code>、ラベルといった決まりごとを知らないと、分岐のある物語は書き出せない。「物語のアイデアはあるのに、道具の使い方のところで足が止まってしまう」。そのような課題があった。</p>
+
+<p>一方で、この一年で景色が大きく変わってきている。<strong>ChatGPT——「チャッピー」と呼ばれるようになった AI</strong> は、いまやとても多くの人が、日々の調べごとや文章の相談に使っている。すでに手元にあって、言葉で気軽に相談できる相手。その存在感は、もう特別なものではなくなった。</p>
+
+<p>ならば、<strong>その、もう多くの人が使い慣れている相手に、VN Studio の使い方そのものを引き受けてもらえばいい。</strong> 作者は「こんな話にしたい」と言葉で伝えるだけ。台本の文法も、ファイルの置き場所も、チャッピーが間に立って整えてくれる。そうすれば、「書き方を覚える」という壁の前で止まっていた人も、アイデアのある場所から、すぐに創作を始められる。</p>
+
+<p>私にとって道具は、性能や効率そのものが目的ではなく、<strong>人が自分の思いを形にするための手段</strong>だ（<a href="../about.html">About</a>）。そして、現代の技術や AI を使うことを、創作から遠ざけるものとは考えていない。むしろ逆で、<strong>使える道具が増えたのなら、それを創作の入り口を広げるために使いたい。</strong> ちゃっぴー⭐︎Connect は、その考えを素直に形にしたものだ。言葉のやりとりだけで、分岐や選択肢のあるビジュアルノベルにまで手が届く——そのことを、ひとりでも多くの人に知って、創作そのものを楽しんでほしい。それが、この機能に込めた一番の思いである。</p>
+
+<h2 id="how">第2章：どんなふうに作れるのか</h2>
+
+<p>実際の使い心地を、会話の流れで書いてみたい。</p>
+
+<p>たとえば、チャッピーに「雨の日の喫茶店で、常連さんが来る話にして」と頼む。するとチャッピーは、場面の背景を決め、登場人物の台詞を書き、「傘を貸す／貸さない」のような<strong>選択肢</strong>や、その先で話が分かれる<strong>分岐</strong>まで考えて、台本を組み立てる。そして——ここがこの仕組みの肝なのだが——書いた台本を<strong>その場で実際に動かして</strong>見せてくれる。文章だけの提案ではなく、VN Studio の画面で、背景が出て、立ち絵が立って、台詞が流れる状態まで持っていける。</p>
+
+<p>気に入らなければ、また言葉で直せる。「もう少し明るい雰囲気に」「ここで BGM を変えて」「この選択肢、どこにもつながっていないよね？」。会話を重ねるたびに、台本は書き換わっていく。</p>
+
+<p>頼めることは、物語づくりだけではない。ChatGPTに創作にかかわる繰り返しの単調な作業や、面倒なチェックなどをまかせることもできる。また、たとえば次のような作業も可能だ。</p>
+
+<ul>
+    <li><strong>行き止まりの確認</strong>：「どこにもつながらない選択肢や、書き間違いがないか調べて」と頼めば、チャッピーが台本を点検し、迷子になる分岐やおかしな箇所を教えてくれる。</li>
+    <li><strong>効果音づくり</strong>：「ドアが開く音」「決定したときの音」といった効果音も、会話の中で頼んで、作品に組み込める。</li>
+    <li><strong>素材の置き場所</strong>：背景や立ち絵、音の素材を、どのフォルダにどう置けばよいか——その面倒も、チャッピーが引き受ける。</li>
+</ul>
+
+<figure class="article__figure" id="examples">
+    <img src="../assets/images/dev24_chappy_connect_examples.jpg" alt="「こんなふうに頼めます」。背景・表情差分・効果音づくりといった機能と、台本の執筆・推敲・点検、行き止まりの確認、その場でのプレビュー再生など、チャッピーに頼める依頼の例を並べた図。">
+    <figcaption>チャッピーに頼めることの例。物語づくりから、行き止まりの点検、効果音づくり、その場でのプレビューまで、会話の中で頼める。</figcaption>
+</figure>
+
+<p><strong>台本の書き方を覚えていなくても、始められる。</strong> これが、ちゃっぴー⭐︎Connect がいちばん伝えたいところだ。もちろん、慣れてくれば自分で台本を書いてもいいし、チャッピーが書いたものを土台に、細かいところを自分の手で仕上げてもいい。どこから入って、どこまで任せるかは、作者が自由に選べる。</p>
+
+<h2 id="mcp">第3章：裏側のしくみ——MCP という「つなぎ目」</h2>
+
+<p>さて、ここからは技術の話をしたい。「話しかけるだけで動く」の裏側で、何が起きているのか。</p>
+
+<p>鍵になるのは、<strong>MCP（Model Context Protocol）</strong> という仕組みだ。これは、AI と、AI の外にある道具やデータとを安全につなぐための、共通の決まりごと（接続の規格）である。ちゃっぴー⭐︎Connect の正体は、この MCP にのっとって作った小さなプログラム——<strong>VN Studio 専用の「つなぎ役」</strong>だ。チャッピーは、この、つなぎ役を通して、VN Studio の作品フォルダに手を届かせている。</p>
+
+<p>設計で大事にしたことが、ひとつある。<strong>VN Studio本体の基本設計は、変えていない。</strong> つなぎ役がやるのは、作品のフォルダにある台本や素材のファイルを読み書きすることだけだ。画面のボタンを勝手に押すような「自動操作」もしない。本体とは独立した、外付けの通訳のように働く。だから、VN Studio をこれまでどおり手で使うこともできるし、気が向いたときだけチャッピーに相談する、という付き合い方もできる。</p>
+
+<p>つなぎ役がチャッピーに貸し出す「道具」は、段階を追って増やしてきた。</p>
+
+<ul>
+    <li><strong>第一段階（ファイルを読み書きする）</strong>：作品を新しく作る、台本を読む・書く、素材を決まったフォルダへ置く、そして<strong>台本の静的チェック</strong>——未定義のラベルや、存在しない素材、その機種では使えない書き方などを、動かす前に洗い出す。チャッピーが参照する<strong>公式のコマンド仕様</strong>も、ここから渡している。だからチャッピーは、VN Studio の正しい書き方にのっとって台本を書ける。</li>
+    <li><strong>第二段階（その場で動かす）</strong>：これが「プレビュー再生」だ。じつは、VN Studio のエディタで F5 を押してプレビューするとき、エディタは「名前付きパイプ」という通り道を使って、結合した台本を Windows 用ランタイムへ送っている。つなぎ役は、<strong>この F5 とまったく同じ通り道・同じ送り方</strong>を使う。つまりチャッピーが見せるプレビューは、エディタで自分が確かめるときと同じランタイム・同じ動きだ。別物の「それっぽい再生」ではない。</li>
+    <li><strong>第三段階（画面と音）</strong>：動いているゲーム画面を画像として取り込んで確認する仕組みと、第2章でふれた<strong>効果音の生成</strong>も、ここに加えた。</li>
+</ul>
+
+<p>主に想定しているのは <strong>ChatGPT のデスクトップ版</strong>だが、つなぎ役そのものは MCP という共通規格に沿っているので、MCP に対応したほかの AI クライアントからでも同じように使える。入り口を特定の AI に縛らず、「言葉で VN Studio を動かす」という一点に絞って作ってある。</p>
+
+<h2 id="safety">第4章：安心して任せられるように</h2>
+
+<p>AI に自分の PC のファイルを触らせる、と聞くと、身構える人もいると思う。だからこそ、<strong>任せても怖くないこと</strong>を、設計の最初から大事にした。</p>
+
+<p>つなぎ役は、<strong>あらかじめ許可したフォルダ（作品の置き場所）の中だけ</strong>でしか動けない。その外のファイルには、たとえ頼まれても手を出せないようにしてある。台本を書き込めるのも、作品フォルダの中の台本ファイルだけ。「何でも実行できる」ような万能の抜け道は、意図的に作っていない。起動できる外部プログラムもごく限られているし、エディタの設定ファイルは<strong>読むだけ</strong>で書き換えない。</p>
+
+<p>これは、<a href="vol6-transparent-tool.html">Vol.6</a>で書いた<strong>「道具は消えるべきである」</strong>という考えとも、地続きだ。複雑さや、危なさへの備えは、できるかぎり道具の内側で引き受ける。作者の前には、安心して言葉を交わせる相手と、自分の物語だけが残る——そういう在り方をめざしている。</p>
+
+<h2 id="whats-next">第5章：まだ、これからのこと</h2>
+
+<p>よいところばかり書いてきたので、いまの正直な線引きも記しておきたい。</p>
+
+<ul>
+    <li><strong>使うには少し準備がいる。</strong> ちゃっぴー⭐︎Connect を使うには、ChatGPT デスクトップ版（外部の道具と連携できる有料プラン）が必要だ。つなぎ役を一度セットアップする手順も踏んでもらうことになる。手順は<a href="../tools.html">配布ページ</a>にまとめてある。</li>
+    <li><strong>動作の検証は Windows 版で行っている。</strong> プレビューや画面の取り込みは、いまのところ Windows 用ランタイムでの確認だ。</li>
+    <li><strong>チェックは万能ではない。</strong> つなぎ役の静的チェックは、動かす前の下調べとしては役に立つが、VN Studio 本体そのものの判定ではない。最終的な確認は、やはりエディタや実機のプレビューで行ってほしい。チャッピーも間違えることはある。出てきた台本を鵜呑みにせず、自分の目で遊んでみて、おかしければ言葉で直す——その行き来のなかで、作品は仕上がっていく。</li>
+    <li><strong>まだ β 版だ。</strong> VN Studio 自体がまだ β で、ちゃっぴー⭐︎Connect も育てている途中にある。使い勝手や対応の範囲は、これから一つずつ広げていきたい。</li>
+</ul>
+
+<h2 id="closing">おわりに：ことばから、物語へ</h2>
+
+<p>物語のアイデアは、きっと多くの人の中に眠っている。「こんな話があったら」「あの日のことを、ゲームにできたら」。ただ、それを形にしようとすると、これまでは道具の使い方という壁を、まず乗り越えなければならなかった。</p>
+
+<p>ちゃっぴー⭐︎Connect は、その壁を乗り越えるのを、もう多くの人が使い慣れた相手——チャッピーに、肩代わりしてもらう試みだ。<strong>言葉を交わすだけで、選択肢や分岐のあるビジュアルノベルにまで手が届く。</strong> そのことを知ってもらえたら、そして、眠っていたアイデアのひとつでも動き出したら、これほどうれしいことはない。</p>
+
+<p>どうかあなたも、まずは気軽に話しかけてみてほしい。「こんな話にして」と。そこから、あなたの物語が始まる。</p>
+
+                </div>
+
+                <!-- 記事ナビゲーション -->
+                <nav class="article-nav" aria-label="記事ナビゲーション">
+                    <a href="vol23-v9968-4mb-vram-resident.html">&larr; Vol.23: MSXでやっと実現できた。</a>
+                    <a href="../devlog.html">Devlog一覧へ</a>
+                </nav>
+
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <img src="../assets/images/nav_icon.png" alt="" class="nav__logo-img" aria-hidden="true">
+                        しるふぁ工房
+                    </div>
+                    <p class="footer__tagline">想いを記録にかえて、未来を紡ぐ。</p>
+                </div>
+                <nav aria-label="フッターナビゲーション1">
+                    <p class="footer__nav-title">Pages</p>
+                    <ul class="footer__nav-list" role="list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../works.html">Works</a></li>
+                        <li><a href="../tools.html">Tools</a></li>
+                        <li><a href="../devlog.html">Devlog</a></li>
+                        <li><a href="../story.html">Story</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../links.html">Links</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="フッターナビゲーション2">
+                    <p class="footer__nav-title">Info</p>
+                    <ul class="footer__nav-list" role="list">
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copy">&copy; 2026 しるふぁ工房 / sylfa Studio. All rights reserved.</p>
+                <div class="footer__links">
+                    <a href="../contact.html">Contact</a>
+                    <a href="../privacy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
