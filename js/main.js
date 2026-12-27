@@ -154,7 +154,8 @@ function initScrollAnimations() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    // 割合で待つと、画面より長い要素（最新情報の一覧など）が小さい画面で表示されないため、少しでも入ったら表示する
+    { threshold: 0, rootMargin: '0px 0px -40px 0px' }
   );
 
   targets.forEach(el => observer.observe(el));
